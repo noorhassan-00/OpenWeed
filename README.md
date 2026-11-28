@@ -146,3 +146,12 @@ Third-party datasets and model weights remain subject to their respective licens
 | [Contributing](CONTRIBUTING.md) | Contribution guidelines |
 | [Changelog](CHANGELOG.md) | Project version history |
 | [Models](models/README.md) | Model setup information |
+
+## System Diagnostics
+
+Before launching OpenWeed, check your environment:
+
+    python doctor.py
+
+This checks installed dependencies, configuration
+validity and model file availability.
