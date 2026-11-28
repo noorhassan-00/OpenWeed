@@ -1,0 +1,22 @@
+project:
+  name: OpenWeed
+  version: 0.1.0
+
+model:
+  path: models/cotton_weed_v2.pt
+  confidence: 0.5
+  image_size: 416
+  device: cpu
+
+camera:
+  source: 0
+
+sprayer:
+  mode: simulation
+  max_duration: 2.0
+
+zone:
+  x_min: 0.35
+  y_min: 0.35
+  x_max: 0.65
+  y_max: 0.65
