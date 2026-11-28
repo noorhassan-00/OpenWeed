@@ -1,15 +1,9 @@
 import time
-import yaml
-from pathlib import Path
-
-CONFIG_PATH = Path(__file__).resolve().parent.parent / "config.yaml"
-
-with open(CONFIG_PATH, "r") as file:
-    config = yaml.safe_load(file)
-
+from src.settings import load_config
 
 class Sprayer:
     def __init__(self):
+        config = load_config()
         self.active = False
         self.armed = False
         self.start_time = None
