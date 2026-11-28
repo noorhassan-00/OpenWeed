@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#163D2B">
+    <title>OpenWeed | Precision Agriculture</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <i data-lucide="sprout"></i>
+        <div>
+            <h2>OpenWeed</h2>
+            <small>PRECISION AGRICULTURE</small>
+        </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav class="navigation">
+        <button class="nav-item active" data-page="home">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-page="image">
+            <i data-lucide="image"></i>
+            <span>Image Detection</span>
+        </button>
+
+        <button class="nav-item" data-page="live">
+            <i data-lucide="video"></i>
+            <span>Live Detection</span>
+        </button>
+
+        <button class="nav-item" data-page="video">
+            <i data-lucide="film"></i>
+            <span>Video Detection</span>
+        </button>
+
+        <button class="nav-item" data-page="spray">
+            <i data-lucide="droplets"></i>
+            <span>Spray Simulation</span>
+        </button>
+
+        <div class="nav-label">INSIGHTS</div>
+
+        <button class="nav-item" data-page="analytics">
+            <i data-lucide="chart-no-axes-combined"></i>
+            <span>Analytics</span>
+        </button>
+
+        <button class="nav-item" data-page="model">
+            <i data-lucide="brain-circuit"></i>
+            <span>Model Information</span>
+        </button>
+
+        <button class="nav-item" data-page="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="https://github.com/noorhassan-00/OpenWeed"
+           target="_blank" rel="noopener noreferrer">
+            <i data-lucide="github"></i>
+            GitHub Repository
+        </a>
+        <small>OpenWeed v0.2.0</small>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div class="page-heading">
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <i data-lucide="menu"></i>
+            </button>
+            <h2 id="page-title">Overview</h2>
+        </div>
+
+        <div class="status-bar">
+            <span class="status-chip" id="model-status">
+                Checking model
+            </span>
+            <span class="status-chip" id="camera-status">
+                Camera off
+            </span>
+            <span class="status-chip" id="arduino-status">
+                Arduino disconnected
+            </span>
+            <span class="status-chip simulation">
+                Simulation mode
+            </span>
+
+            <button id="theme-toggle" aria-label="Toggle theme">
+                <i data-lucide="moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="page-container">
+
+        <section class="page active" id="page-home">
+
+            <div class="welcome">
+                <h1>Welcome to OpenWeed</h1>
+                <p>Your precision agriculture workspace.</p>
+            </div>
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">
+                        OPEN-SOURCE AGRICULTURAL AI
+                    </span>
+
+                    <h1>Smarter detection.<br>More precise decisions.</h1>
+
+                    <p>
+                        Identify cotton plants and weeds using
+                        computer vision and explore precision
+                        spraying through simulation.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="primary-btn" data-go="image">
+                            Try image detection
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                        <button class="secondary-btn" data-go="live">
+                            <i data-lucide="video"></i>
+                            Open live detection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <i data-lucide="scan-line"></i>
+                    <p>Total detections</p>
+                    <h2 id="home-total">0</h2>
+                    <small>Current session</small>
+                </article>
+
+                <article class="stat-card">
+                    <i data-lucide="leaf"></i>
+                    <p>Weed detections</p>
+                    <h2 id="home-weeds">0</h2>
+                    <small>Current session</small>
+                </article>
+
+                <article class="stat-card">
+                    <i data-lucide="target"></i>
+                    <p>Average confidence</p>
+                    <h2 id="home-confidence">—</h2>
+                    <small>Model predictions</small>
+                </article>
+
+                <article class="stat-card">
+                    <i data-lucide="activity"></i>
+                    <p>Live FPS</p>
+                    <h2 id="home-fps">—</h2>
+                    <small>Camera processing</small>
+                </article>
+            </div>
+
+            <h2 class="section-title">Detection tools</h2>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="image"></i>
+                    </div>
+                    <h3>Image Detection</h3>
+                    <p>Upload field photographs and identify cotton, weeds and other objects.</p>
+                    <button class="text-btn" data-go="image">
+                        Open tool <i data-lucide="arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="video"></i>
+                    </div>
+                    <h3>Live Detection</h3>
+                    <p>Analyze your camera feed with AI-powered plant detection.</p>
+                    <button class="text-btn" data-go="live">
+                        Open tool <i data-lucide="arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="film"></i>
+                    </div>
+                    <h3>Video Detection</h3>
+                    <p>Process recorded agricultural footage and inspect detections.</p>
+                    <button class="text-btn" data-go="video">
+                        Open tool <i data-lucide="arrow-right"></i>
+                    </button>
+                </article>
+
+            </div>
+
+            <h2 class="section-title">How it works</h2>
+
+            <div class="workflow">
+                <div><i data-lucide="camera"></i><strong>Capture</strong><small>Collect visual input</small></div>
+                <div><i data-lucide="scan"></i><strong>Detect</strong><small>Identify plants</small></div>
+                <div><i data-lucide="brain"></i><strong>Decide</strong><small>Evaluate target zone</small></div>
+                <div><i data-lucide="droplets"></i><strong>Spray</strong><small>Simulation only</small></div>
+            </div>
+
+        </section>
+
+        <section class="page" id="page-image">
+
+            <h1>Image Detection</h1>
+            <p class="subtitle">Analyze agricultural photographs using your trained AI model.</p>
+
+            <div class="panel upload-panel" id="drop-zone">
+                <i data-lucide="cloud-upload"></i>
+                <h3>Upload a field image</h3>
+                <p>Drag and drop or browse files. JPG, JPEG, PNG. Maximum 10 MB.</p>
+
+                <input type="file" id="image-input"
+                       accept="image/jpeg,image/png" hidden>
+
+                <button class="primary-btn" id="browse-image">
+                    Browse files
+                </button>
+            </div>
+
+            <div class="toolbar panel">
+                <label>
+                    Confidence
+                    <strong id="confidence-value">50%</strong>
+                    <input type="range" id="confidence"
+                           min="10" max="95" value="50">
+                </label>
+
+                <label>
+                    <input type="checkbox" id="image-simulation">
+                    Spray simulation
+                </label>
+
+                <button class="primary-btn" id="analyze-image">
+                    <i data-lucide="scan-line"></i>
+                    Analyze image
+                </button>
+            </div>
+
+            <div class="stats-grid" id="image-stats">
+                <article class="stat-card"><p>Cotton</p><h2 id="image-cotton">—</h2></article>
+                <article class="stat-card"><p>Weeds</p><h2 id="image-weeds">—</h2></article>
+                <article class="stat-card"><p>Confidence</p><h2 id="image-confidence">—</h2></article>
+                <article class="stat-card"><p>Processing time</p><h2 id="image-time">—</h2></article>
+            </div>
+
+            <div class="comparison-grid">
+                <article class="panel">
+                    <h3>Original image</h3>
+                    <div class="media-panel" id="original-preview">
+                        <i data-lucide="image"></i>
+                        <p>No image selected</p>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>Detection results</h3>
+                    <div class="media-panel" id="result-preview">
+                        <i data-lucide="scan"></i>
+                        <p>Results will appear here</p>
+                    </div>
+                </article>
+            </div>
+
+            <div id="image-message" role="status"></div>
+
+            <button class="primary-btn" id="download-image" disabled>
+                <i data-lucide="download"></i>
+                Download result
+            </button>
+
+            <article class="panel">
+                <h3>Detected objects</h3>
+                <div id="detection-table">
+                    No detections yet.
+                </div>
+            </article>
+
+        </section>
+
+        <section class="page" id="page-live">
+            <h1>Live Detection</h1>
+            <p class="subtitle">Real-time plant identification through your camera.</p>
+
+            <div class="panel toolbar">
+                <button class="primary-btn" id="start-camera">
+                    <i data-lucide="play"></i> Start camera
+                </button>
+                <button class="secondary-btn" id="stop-camera">
+                    <i data-lucide="square"></i> Stop camera
+                </button>
+                <label>
+                    <input type="checkbox" id="live-simulation">
+                    Spray simulation
+                </label>
+            </div>
+
+            <div class="comparison-grid">
+                <article class="panel">
+                    <h3>Camera feed</h3>
+                    <video id="camera-feed" autoplay playsinline muted></video>
+                </article>
+
+                <article class="panel">
+                    <h3>AI detection feed</h3>
+                    <div class="media-panel" id="live-result">
+                        <p>Start your camera to begin</p>
+                    </div>
+                </article>
+            </div>
+
+            <div id="live-message" role="status"></div>
+            <canvas id="capture-canvas" hidden></canvas>
+        </section>
+
+        <section class="page" id="page-video">
+            <h1>Video Detection</h1>
+            <p class="subtitle">Analyze recorded field footage.</p>
+
+            <article class="panel">
+                <input type="file" id="video-input" accept="video/*">
+                <button class="primary-btn" id="analyze-video">
+                    Analyze video
+                </button>
+                <progress id="video-progress" value="0" max="100"></progress>
+            </article>
+
+            <div class="comparison-grid">
+                <article class="panel">
+                    <h3>Original footage</h3>
+                    <video id="video-preview" controls playsinline></video>
+                </article>
+                <article class="panel">
+                    <h3>Detection results</h3>
+                    <div class="media-panel" id="video-result">
+                        <p>No video processed</p>
+                    </div>
+                </article>
+            </div>
+            <div id="video-message" role="status"></div>
+        </section>
+
+        <section class="page" id="page-spray">
+            <h1>Precision Spraying Simulation</h1>
+            <p class="subtitle">Explore weed-targeting decisions without activating physical equipment.</p>
+
+            <article class="panel">
+                <h3>Simulation rules</h3>
+                <p>Weed inside target zone: simulated spray permitted.</p>
+                <p>Cotton or another detected object inside zone: spray blocked.</p>
+                <p>No detected weed: spray off.</p>
+                <p>This is a visual experiment, not a hardware safety controller.</p>
+
+                <button class="primary-btn" data-go="live">
+                    Open live detection
+                </button>
+            </article>
+        </section>
+
+        <section class="page" id="page-analytics">
+            <h1>Detection Analytics</h1>
+            <p class="subtitle">Actual predictions from your current session.</p>
+
+            <div class="comparison-grid">
+                <article class="panel">
+                    <h3>Class distribution</h3>
+                    <canvas id="class-chart"></canvas>
+                </article>
+
+                <article class="panel">
+                    <h3>Processing performance</h3>
+                    <canvas id="performance-chart"></canvas>
+                </article>
+            </div>
+        </section>
+
+        <section class="page" id="page-model">
+            <h1>Model Information</h1>
+            <p class="subtitle">Architecture and experimental evaluation results.</p>
+
+            <div class="stats-grid">
+                <article class="stat-card"><p>Precision</p><h2>90.7%</h2></article>
+                <article class="stat-card"><p>Recall</p><h2>92.2%</h2></article>
+                <article class="stat-card"><p>mAP50</p><h2>93.9%</h2></article>
+                <article class="stat-card"><p>mAP50–95</p><h2>76.6%</h2></article>
+            </div>
+
+            <article class="panel">
+                <h3>Technical specifications</h3>
+                <table>
+                    <tr><td>Architecture</td><td>YOLO11n</td></tr>
+                    <tr><td>Training epochs</td><td>20</td></tr>
+                    <tr><td>Dataset images</td><td>300</td></tr>
+                    <tr><td>Input resolution</td><td>416 × 416</td></tr>
+                    <tr><td>Classes</td><td>Cotton, weed, objects</td></tr>
+                    <tr><td>Test images</td><td>30</td></tr>
+                    <tr><td>Project license</td><td>AGPL-3.0</td></tr>
+                </table>
+                <p>Experimental results from a small test dataset. Field performance may differ.</p>
+            </article>
+        </section>
+
+        <section class="page" id="page-settings">
+            <h1>Settings</h1>
+            <p class="subtitle">Customize your OpenWeed experience.</p>
+
+            <article class="panel">
+                <h3>Appearance</h3>
+                <button class="secondary-btn" id="settings-theme">
+                    Switch light / dark mode
+                </button>
+            </article>
+
+            <article class="panel">
+                <h3>Session data</h3>
+                <p>Clear current detection statistics.</p>
+                <button class="secondary-btn" id="reset-analytics">
+                    Reset analytics
+                </button>
+            </article>
+        </section>
+
+        <footer>
+            OpenWeed — Open-source agricultural AI.
+            Experimental detection and spraying simulation.
+        </footer>
+
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+<script src="./js/inference.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
