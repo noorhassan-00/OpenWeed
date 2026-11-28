@@ -129,7 +129,11 @@ See CONTRIBUTING.md for contribution guidelines.
 
 ## License
 
-Licensing and third-party attribution review pending.
+OpenWeed is licensed under the GNU Affero General Public License v3.0.
+
+See [LICENSE](LICENSE) for the full license text.
+
+Third-party datasets and model weights remain subject to their respective licensing terms.
 
 ## Documentation
 
