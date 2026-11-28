@@ -92,3 +92,40 @@ Results may vary depending on hardware,
 library versions, random seeds and dataset
 preparation.
 
+
+## Stage 1: Initial Training
+
+    python training/train.py --data datasets/cotton-weed/data.yaml --model yolo11n.pt --epochs 5
+
+Default output:
+
+    runs/openweed/training/weights/best.pt
+
+## Stage 2: Fine-Tuning
+
+    python training/train.py --data datasets/cotton-weed/data.yaml --model runs/openweed/training/weights/best.pt --epochs 15
+
+Locate the best.pt file in the new training
+output directory.
+
+## Model Deployment
+
+Copy the fine-tuned best.pt file into the
+models directory and rename it to:
+
+    cotton_weed_v2.pt
+
+## Model Evaluation
+
+    python training/evaluate.py --data datasets/cotton-weed/data.yaml --model models/cotton_weed_v2.pt --split test
+
+## Launch OpenWeed
+
+    python app.py
+
+## Reproducibility
+
+Results may vary depending on hardware,
+library versions, random seeds and dataset
+preparation.
+
