@@ -29,3 +29,8 @@ credentials.json
 
 # Logs
 *.log
+
+# Local model weights
+models/*.pt
+models/*.onnx
+models/*.engine
