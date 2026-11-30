@@ -32,7 +32,7 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site-v3
 
       - name: Deploy website
         id: deployment
