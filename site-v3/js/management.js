@@ -47,12 +47,12 @@
             icon: "shopping-cart",
             description: "Manage buyers, crop sales and transactions."
         },
-        {
-            id: "udhaar-loans",
-            title: "Udhaar & Loans",
-            icon: "wallet",
-            description: "Manage credit, loans and outstanding payments."
-        },
+       {
+    id: "ledger-loans",
+    title: "Ledger & Loans",
+    icon: "wallet",
+    description: "Manage receivables, payables, loans and payment records."
+},
         {
             id: "profit-loss",
             title: "Profit & Loss",
