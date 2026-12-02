@@ -28,44 +28,49 @@
     <div class="nav-label">WORKSPACE</div>
 
     <nav class="navigation">
-        <button class="nav-item active" data-page="home">
+        <button class="nav-item active" data-page="home" title="Overview" aria-label="Overview">
             <i data-lucide="layout-dashboard"></i>
             <span>Overview</span>
         </button>
 
-        <button class="nav-item" data-page="image">
+        <button class="nav-item" data-page="image" title="Image Detection" aria-label="Image Detection">
             <i data-lucide="image"></i>
             <span>Image Detection</span>
         </button>
 
-        <button class="nav-item" data-page="live">
+        <button class="nav-item" data-page="live" title="Live Detection" aria-label="Live Detection">
             <i data-lucide="video"></i>
             <span>Live Detection</span>
         </button>
 
-        <button class="nav-item" data-page="video">
+        <button class="nav-item" data-page="video" title="Video Detection" aria-label="Video Detection">
             <i data-lucide="film"></i>
             <span>Video Detection</span>
         </button>
 
-        <button class="nav-item" data-page="spray">
+        <button class="nav-item" data-page="spray" title="Spray Simulation" aria-label="Spray Simulation">
             <i data-lucide="droplets"></i>
             <span>Spray Simulation</span>
         </button>
 
         <div class="nav-label">INSIGHTS</div>
 
-        <button class="nav-item" data-page="analytics">
+        <button class="nav-item" data-page="analytics" title="Analytics" aria-label="Analytics">
             <i data-lucide="chart-no-axes-combined"></i>
             <span>Analytics</span>
         </button>
 
-        <button class="nav-item" data-page="model">
+        <button class="nav-item" data-page="model" title="Model Information" aria-label="Model Information">
             <i data-lucide="brain-circuit"></i>
             <span>Model Information</span>
         </button>
 
-        <button class="nav-item" data-page="settings">
+        <button class="nav-item" data-page="management" title="Management" aria-label="Management">
+            <i data-lucide="clipboard-list"></i>
+            <span>Management</span>
+        </button>
+
+        <button class="nav-item" data-page="settings" title="Settings" aria-label="Settings">
             <i data-lucide="settings"></i>
             <span>Settings</span>
         </button>
@@ -75,7 +80,7 @@
         <a href="https://github.com/noorhassan-00/OpenWeed"
            target="_blank" rel="noopener noreferrer">
             <i data-lucide="github"></i>
-            GitHub Repository
+            <span>GitHub Repository</span>
         </a>
         <small>OpenWeed v0.3.0</small>
     </div>
@@ -85,7 +90,10 @@
 
     <header class="topbar">
         <div class="page-heading">
-            <button id="menu-toggle" aria-label="Toggle navigation">
+            <button id="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-controls="sidebar"
+                aria-expanded="true">
                 <i data-lucide="menu"></i>
             </button>
             <h2 id="page-title">Overview</h2>
@@ -750,7 +758,19 @@
 
 </section>
 
-<section class="page" id="page-settings">
+<section class="page" id="page-management">
+            <h1>Management</h1>
+            <p class="subtitle">
+                Manage fields, detection records and agricultural activities.
+            </p>
+
+            <article class="panel">
+                <h3>Field management</h3>
+                <p>No fields registered yet.</p>
+            </article>
+        </section>
+
+        <section class="page" id="page-settings">
             <h1>Settings</h1>
             <p class="subtitle">Customize your OpenWeed experience.</p>
 

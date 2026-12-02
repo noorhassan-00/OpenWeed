@@ -311,7 +311,10 @@ function navigate(page) {
     $("page-title").textContent =
         nav.textContent.trim();
 
-    $("sidebar").classList.remove("expanded");
+    if (window.innerWidth <= 700) {
+        $("sidebar").classList.remove("expanded");
+        $("menu-toggle").setAttribute("aria-expanded", "false");
+    }
 
     if (page === "analytics") updateCharts();
 
@@ -332,9 +335,85 @@ document.querySelectorAll("[data-go]").forEach(btn => {
     );
 });
 
+// COLLAPSIBLE SIDEBAR
+
+const sidebarMedia = window.matchMedia("(max-width: 700px)");
+
+let sidebarPreference = null;
+
+try {
+    sidebarPreference = localStorage.getItem("openweed-sidebar");
+} catch (error) {
+    console.warn("Sidebar preference unavailable.");
+}
+
+function sidebarCollapsed() {
+    return document.documentElement.dataset.sidebar === "collapsed";
+}
+
+function applySidebarPreference() {
+
+    const collapsed = sidebarPreference
+        ? sidebarPreference === "collapsed"
+        : window.innerWidth <= 1000;
+
+    document.documentElement.dataset.sidebar =
+        collapsed ? "collapsed" : "expanded";
+
+    if (sidebarMedia.matches) {
+        $("menu-toggle").setAttribute(
+            "aria-expanded",
+            String($("sidebar").classList.contains("expanded"))
+        );
+    } else {
+        $("menu-toggle").setAttribute(
+            "aria-expanded",
+            String(!collapsed)
+        );
+    }
+}
+
 $("menu-toggle").onclick = () => {
-    $("sidebar").classList.toggle("expanded");
+
+    if (sidebarMedia.matches) {
+
+        const expanded =
+            $("sidebar").classList.toggle("expanded");
+
+        $("menu-toggle").setAttribute(
+            "aria-expanded",
+            String(expanded)
+        );
+
+        return;
+    }
+
+    sidebarPreference = sidebarCollapsed()
+        ? "expanded"
+        : "collapsed";
+
+    try {
+        localStorage.setItem(
+            "openweed-sidebar",
+            sidebarPreference
+        );
+    } catch (error) {
+        console.warn("Sidebar preference could not be saved.");
+    }
+
+    applySidebarPreference();
 };
+
+window.addEventListener("resize", () => {
+
+    if (!sidebarMedia.matches) {
+        $("sidebar").classList.remove("expanded");
+    }
+
+    applySidebarPreference();
+});
+
+applySidebarPreference();
 
 // LIGHT AND DARK MODE
 

@@ -1157,3 +1157,148 @@ footer {
         min-width: 120px;
     }
 }
+
+
+/* OPENWEED COLLAPSIBLE SIDEBAR */
+
+@media (min-width: 701px) {
+
+    :root {
+        --sidebar-width: 250px;
+    }
+
+    :root[data-sidebar="collapsed"] {
+        --sidebar-width: 76px;
+    }
+
+    .sidebar {
+        width: var(--sidebar-width);
+        padding: 26px 12px;
+        overflow-x: hidden;
+        transition: width 180ms ease;
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        transition: margin-left 180ms ease;
+        min-width: 0;
+    }
+
+    #menu-toggle {
+        display: grid;
+        flex-shrink: 0;
+    }
+
+    .brand {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 0 10px 30px;
+        min-height: 65px;
+        flex-shrink: 0;
+    }
+
+    .brand > svg {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        flex: 0 0 32px;
+    }
+
+    .brand > div {
+        display: block;
+        white-space: nowrap;
+        min-width: 0;
+    }
+
+    .navigation {
+        gap: 5px;
+    }
+
+    .nav-item {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 12px;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 16px;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .nav-item svg {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        min-height: 20px;
+        flex: 0 0 20px;
+    }
+
+    .nav-item span {
+        display: block;
+        white-space: nowrap;
+    }
+
+    .nav-item:active:not(:disabled) {
+        transform: none;
+    }
+
+    .nav-label {
+        display: block;
+        white-space: nowrap;
+        height: 39px;
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+        display: block;
+        padding: 30px 16px 0;
+        white-space: nowrap;
+    }
+
+    .sidebar-footer svg {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+    }
+
+    .brand > div,
+    .nav-item span,
+    .nav-label,
+    .sidebar-footer span,
+    .sidebar-footer small {
+        opacity: 1;
+        transition: none;
+    }
+
+    [data-sidebar="collapsed"] .brand > div,
+    [data-sidebar="collapsed"] .nav-item span,
+    [data-sidebar="collapsed"] .nav-label,
+    [data-sidebar="collapsed"] .sidebar-footer span,
+    [data-sidebar="collapsed"] .sidebar-footer small {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .nav-item[data-page="management"] {
+        display: none;
+    }
+
+    .sidebar.expanded .nav-item[data-page="management"] {
+        display: flex;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar,
+    .main-content {
+        transition: none !important;
+    }
+
+}
