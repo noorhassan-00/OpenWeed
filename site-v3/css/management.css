@@ -1,0 +1,154 @@
+
+/* OpenWeed Management Navigation */
+
+.sidebar,
+.main-content {
+    transition: none !important;
+}
+
+.sidebar .nav-item,
+.sidebar .brand,
+.sidebar .sidebar-footer {
+    transition: none !important;
+}
+
+.sidebar .nav-item:active {
+    transform: none !important;
+}
+
+/* Management pages */
+
+.management-page .module-placeholder {
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.module-placeholder > svg {
+    width: 42px;
+    height: 42px;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.module-placeholder h3 {
+    margin-bottom: 8px;
+}
+
+.module-placeholder p {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* Desktop and tablet sidebar */
+
+@media (min-width: 701px) {
+
+    .sidebar {
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar .navigation {
+        flex-shrink: 0;
+    }
+
+    .sidebar .nav-item {
+        flex-shrink: 0;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 16px;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    .sidebar .nav-item svg {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        min-height: 20px;
+        flex: 0 0 20px;
+        transition: none !important;
+    }
+
+    .sidebar .brand {
+        flex-shrink: 0;
+    }
+
+    .sidebar .nav-label {
+        height: 39px;
+        min-height: 39px;
+        flex-shrink: 0;
+    }
+
+    .sidebar .sidebar-footer {
+        flex-shrink: 0;
+    }
+
+    [data-sidebar="collapsed"] .sidebar .nav-item span,
+    [data-sidebar="collapsed"] .sidebar .nav-label,
+    [data-sidebar="collapsed"] .sidebar .brand > div,
+    [data-sidebar="collapsed"] .sidebar-footer span,
+    [data-sidebar="collapsed"] .sidebar-footer small {
+        visibility: hidden;
+        opacity: 0;
+        transition: none !important;
+    }
+}
+
+/* Mobile navigation */
+
+@media (max-width: 700px) {
+
+    .sidebar:not(.expanded) .management-nav-item {
+        display: none;
+    }
+
+    .sidebar.expanded {
+        max-height: 75vh;
+        max-height: 75dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .sidebar.expanded .navigation {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .sidebar.expanded .nav-label {
+        display: block;
+        grid-column: 1 / -1;
+        padding: 12px 8px 4px;
+    }
+
+    .sidebar.expanded .nav-item {
+        display: flex;
+        min-height: 60px;
+        width: 100%;
+        padding: 8px 4px;
+        justify-content: center;
+    }
+
+    .sidebar.expanded .nav-item svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
+
+    .sidebar.expanded .nav-item span {
+        display: block;
+        font-size: 10px;
+        line-height: 1.3;
+        white-space: normal;
+    }
+
+    .sidebar.expanded .management-nav-item {
+        display: flex;
+    }
+}
