@@ -1,0 +1,275 @@
+
+/* OpenWeed Land Management */
+
+.ow-land {
+    display: grid;
+    gap: 20px;
+}
+
+.ow-land h1,
+.ow-land h2,
+.ow-land h3,
+.ow-land p {
+    margin: 0;
+}
+
+.ow-land-heading,
+.ow-land-actions,
+.ow-land-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ow-land-heading p {
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.ow-land-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ow-land-card,
+.ow-land-panel,
+.ow-land-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.ow-land-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ow-land-stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ow-land-stat strong {
+    font-size: 28px;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.ow-land-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: var(--primary);
+    color: var(--surface);
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ow-land-button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.ow-land-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.ow-land-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.ow-land-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.ow-land-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.ow-land-field label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ow-land-field input,
+.ow-land-field select,
+.ow-land-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.ow-land-field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.ow-land-field input:focus,
+.ow-land-field select:focus,
+.ow-land-field textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.ow-land-full {
+    grid-column: 1 / -1;
+}
+
+.ow-land-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.ow-land-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ow-land-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ow-land-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ow-land-tag {
+    display: inline-block;
+    background: var(--success-bg);
+    color: var(--success);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.ow-land-tag.leased {
+    color: var(--warning);
+    background: var(--warning-bg);
+}
+
+.ow-land-area {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.ow-land-visual {
+    height: 90px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background-color: var(--surface-alt);
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 16px,
+        rgba(121, 184, 74, .19) 16px,
+        rgba(121, 184, 74, .19) 20px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.ow-land-visual svg {
+    width: 30px;
+    height: 30px;
+}
+
+.ow-land-message {
+    padding: 12px 16px;
+    background: var(--surface-alt);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ow-land-message.success {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.ow-land-message.error {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.ow-land-empty {
+    grid-column: 1 / -1;
+    padding: 25px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.ow-land [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1100px) {
+    .ow-land-stats,
+    .ow-land-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ow-land-grid,
+    .ow-land-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ow-land-stat,
+    .ow-land-panel,
+    .ow-land-card {
+        padding: 14px;
+    }
+
+    .ow-land-stat strong {
+        font-size: 22px;
+    }
+
+    .ow-land-actions {
+        width: 100%;
+    }
+
+    .ow-land-actions button {
+        flex: 1;
+    }
+}
