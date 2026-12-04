@@ -381,9 +381,10 @@
 
     async function initialize() {
         if (!local) {
-            setStatus("Local management only");
-            return;
-        }
+    setStatus("Database requires local installation", "warning");
+    await loadManagementModules();
+    return;
+}
 
         checkConnection();
 
